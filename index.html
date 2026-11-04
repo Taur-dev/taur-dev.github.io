@@ -17,9 +17,9 @@
   <!--
   ============================================================
   Homestead, Equine, Flock, Goat & Rabbit Companion are all live on the App
-  Store and Google Play. Homestead, Equine, Flock and Goat have full landing
-  pages (/homestead/, /equine/, /flock/, /goat/) and their cards link to them;
-  Rabbit has no landing page yet, so its card isn't clickable. Homestead leads
+  Store and Google Play. Each has a full landing page: /homestead/, /equine/,
+  /flock/, /goat/ and /rabbit/ (cards link to them). /rabbit/ is generated
+  by a script and also has a Markdown twin at /rabbit/index.md. Homestead leads
   the grid as the flagship (.app.full); the "Coming soon" card closes the grid
   full-width (Dog, Cat, Critter + the unnamed casual game).
   Latent Space lives at /latent-space/; the gallery here uses optimized
@@ -391,7 +391,7 @@
         </div>
 
         <!-- Rabbit Companion -->
-        <div class="app">
+        <div class="app clickable">
           <div class="app-head">
             <img class="app-icon" src="icons/rabbit.png" alt="Rabbit Companion icon" />
             <span class="app-name">Rabbit Companion</span>
@@ -413,6 +413,7 @@
               Google Play
             </a>
           </div>
+          <a class="learn-more stretch" href="rabbit/index.html">Learn more about Rabbit Companion <span class="arr">→</span></a>
         </div>
 
         <!-- Coming soon -->
