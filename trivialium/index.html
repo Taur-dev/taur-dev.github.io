@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivialium: a private, offline trivia trainer for iPhone and iPad</title>
+  <meta name="description" content="Trivialium is a trivia game that doubles as a trainer, for iPhone and iPad, with Android in testing. Play a free Daily quiz, Classic, Blitz and Survival games, and short drills for speed and recall, then watch your stats show you getting better. More than 8,700 questions across 14 categories, all inside the app. Works offline. No account, no ads, no tracking. Pro is a one-time $6.99, with a free 7-day trial." />
+  <link rel="canonical" href="https://taur-dev.github.io/trivialium/" />
+  <!-- Plain-text twin of this page for AI assistants and other tools -->
+  <link rel="alternate" type="text/markdown" href="https://taur-dev.github.io/trivialium/index.md" title="Trivialium facts (Markdown)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Trivialium - Trivia Trainer" />
+  <meta property="og:description" content="A daily quiz, short drills and stats that show you getting better. Works offline. No account, no ads, nothing leaves your phone." />
+  <meta property="og:url" content="https://taur-dev.github.io/trivialium/" />
+  <meta property="og:image" content="https://taur-dev.github.io/icons/trivialium.png" />
+  <meta name="theme-color" content="#0E0F11" />
+  <link rel="icon" href="../icons/trivialium.png" />
+
+  <!--
+  Trivialium landing page. Built by marketing/scripts/build-trivialium-page.py from
+  one set of facts, so the visible FAQ, the JSON-LD FAQPage and index.md always
+  say the same thing. Free vs Pro reflects the shipped code (v1.0.0). Colours are
+  the app's own (near-black and lime) on the studio page layout.
+  -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0E0F11;
+      --bg-card:   #1A1B1F;
+      --bg-hover:  #24252A;
+      --border:    #2E2F35;
+      --gold:      #D7F542;
+      --gold-lt:   #D7F542;
+      --text:      #F4F1EA;
+      --muted:     #9A9BA3;
+      --dim:       #66676E;
+      --maxw:      1080px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ---- Top bar ---- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(14,15,17,0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar .wrap { display: flex; align-items: center; gap: 0.7rem; height: 58px; }
+    .brand-link { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .mono {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: radial-gradient(circle at 50% 40%, #2e2a24 0%, #181613 100%);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mono span {
+      font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 0.95rem;
+      background: linear-gradient(180deg, #FAE9A5 0%, #E6C760 40%, #A8782C 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-link b { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+    .topbar .spacer { margin-left: auto; }
+    .topbar .top-cta {
+      font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 0.42rem 0.85rem;
+      transition: border-color .15s, background .15s;
+    }
+    .topbar .top-cta:hover { border-color: var(--gold); background: var(--bg-hover); }
+
+    /* ---- Hero ---- */
+    .hero { position: relative; overflow: hidden; padding: 3.5rem 0 2.5rem; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(60% 70% at 50% -10%, rgba(215,245,66,0.16) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.5rem; align-items: center; }
+    .hero-copy { max-width: 540px; }
+    .hero-icon {
+      width: 76px; height: 76px; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5); margin-bottom: 1.1rem;
+    }
+    .eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    h1 { font-size: 2.7rem; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+    h1 .accent { color: var(--gold-lt); }
+    .lede { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.5rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem; }
+    .chip {
+      font-size: 0.74rem; font-weight: 600; color: var(--gold-lt);
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.7rem;
+      background: rgba(215,245,66,0.06);
+    }
+
+    .store-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none;
+      font-weight: 600; color: var(--text); background: #17181B;
+      border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1.05rem;
+      transition: border-color .15s, background .15s, transform .05s;
+    }
+    .store-btn:hover { border-color: var(--gold); background: #24252A; }
+    .store-btn:active { transform: translateY(1px); }
+    .store-btn svg { width: 22px; height: 22px; fill: var(--gold-lt); flex-shrink: 0; }
+    .store-btn small { display: block; font-size: 0.62rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .store-btn .lbl { font-size: 0.98rem; line-height: 1.05; }
+
+    /* hero device cluster */
+    .hero-art { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 360px; }
+    .phone {
+      border-radius: 28px; border: 1px solid var(--border); background: #0A0B0C;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.55); overflow: hidden;
+    }
+    .phone img { display: block; width: 100%; height: auto; }
+    .hero-art .p1 { width: 200px; transform: translateY(8px) rotate(-5deg); z-index: 1; }
+    .hero-art .p2 { width: 224px; transform: translateY(-14px); z-index: 3; margin: 0 -26px; position: relative; }
+    .hero-art .p3 { width: 200px; transform: translateY(8px) rotate(5deg); z-index: 1; }
+
+    /* ---- Section scaffolding ---- */
+    section { padding: 3.2rem 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.2rem; }
+    .section-head h2 { font-size: 1.9rem; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ---- Screenshot showcase ---- */
+    .showcase { background: linear-gradient(180deg, transparent, rgba(215,245,66,0.04), transparent); }
+    .shots { display: flex; gap: 1rem; overflow-x: auto; padding: 0.5rem 0 1.2rem; scroll-snap-type: x mandatory;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .shots::-webkit-scrollbar { height: 6px; }
+    .shots::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .shot { scroll-snap-align: center; flex-shrink: 0; width: 234px; }
+    .shot .frame {
+      border-radius: 22px; border: 1px solid var(--border); background: #0A0B0C;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45); overflow: hidden;
+    }
+    .shot .frame img { display: block; width: 100%; height: auto; }
+    .shot .cap { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 0.7rem; font-weight: 500; }
+
+    /* ---- Features ---- */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .feat {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.4rem 1.35rem; transition: border-color .15s, transform .15s;
+    }
+    .feat:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .feat .ic { width: 38px; height: 38px; border-radius: 10px; background: rgba(215,245,66,0.12);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .feat .ic svg { width: 20px; height: 20px; stroke: var(--gold-lt); fill: none; stroke-width: 1.8; }
+    .feat h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .feat p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---- Privacy band ---- */
+    .privacy { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .privacy .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: center; }
+    .privacy h2 { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .privacy p { color: var(--muted); margin-bottom: 0.7rem; }
+    .privacy .promise-list { list-style: none; display: grid; gap: 0.7rem; }
+    .privacy .promise-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.96rem; }
+    .privacy .promise-list svg { width: 20px; height: 20px; fill: none; stroke: #8FB98F; stroke-width: 2; flex-shrink: 0; margin-top: 1px; }
+
+    /* ---- FAQ ---- */
+    .faq-list { max-width: 740px; margin: 0 auto; display: grid; gap: 0.7rem; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0 1.2rem; transition: border-color .15s;
+    }
+    details[open] { border-color: var(--gold); }
+    summary { list-style: none; cursor: pointer; padding: 1.05rem 0; font-weight: 600; font-size: 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary .plus { color: var(--gold-lt); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+    details[open] summary .plus { transform: rotate(45deg); }
+    details p { color: var(--muted); font-size: 0.94rem; padding: 0 0 1.1rem; }
+    details p a { color: var(--gold-lt); }
+
+    /* ---- Final CTA ---- */
+    .final { text-align: center; }
+    .final h2 { font-size: 2rem; margin-bottom: 0.7rem; }
+    .final p { color: var(--muted); margin-bottom: 1.6rem; }
+    .final .store-row { justify-content: center; }
+
+    /* ---- Footer ---- */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; justify-content: center; text-align: center; }
+    footer a { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    footer .copy { width: 100%; color: var(--dim); font-size: 0.78rem; margin-top: 0.3rem; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-art { order: 2; min-height: 320px; }
+      h1 { font-size: 2.2rem; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .privacy .wrap { grid-template-columns: 1fr; gap: 1.6rem; }
+    }
+    @media (max-width: 520px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.95rem; }
+      .hero-art .p1, .hero-art .p3 { display: none; }
+      .hero-art .p2 { width: 230px; margin: 0; transform: none; }
+    }
+
+    /* ---- At a glance (fact sheet) ---- */
+    .facts { max-width: 860px; margin: 0 auto; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg-card); }
+    .facts dl { display: grid; grid-template-columns: 210px 1fr; }
+    .facts dt, .facts dd { padding: 0.85rem 1.25rem; border-top: 1px solid var(--border); font-size: 0.94rem; }
+    .facts dt { color: var(--gold-lt); font-weight: 600; }
+    .facts dd { color: var(--text); }
+    .facts dd span { color: var(--muted); }
+    .facts dl > :nth-child(1), .facts dl > :nth-child(2) { border-top: none; }
+
+    /* ---- Free vs Pro ---- */
+    .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 960px; margin: 0 auto; }
+    .tier { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem 1.4rem; }
+    .tier.pro { border-color: var(--gold); }
+    .tier h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .tier .tag { color: var(--gold-lt); font-size: 0.86rem; font-weight: 600; margin-bottom: 1rem; }
+    .tier ul { list-style: none; display: grid; gap: 0.5rem; }
+    .tier li { color: var(--muted); font-size: 0.92rem; padding-left: 1.1rem; position: relative; }
+    .tier li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .tiers-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 1.2rem; }
+
+    @media (max-width: 860px) { .tiers { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .facts dl { grid-template-columns: 1fr; }
+      .facts dd { border-top: none; padding-top: 0; }
+    }
+
+    /* The studio monogram keeps its gold; everything else is Trivialium's lime. */
+    .hero h1 { font-weight: 800; }
+    .store-btn.test small { color: var(--gold-lt); }
+    .updated { text-align: center; color: var(--dim); font-size: 0.82rem; margin-top: 1rem; }
+    .updated a, .facts dd a { color: var(--gold-lt); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://taur-dev.github.io/#org",
+      "name": "Taur Studios",
+      "url": "https://taur-dev.github.io/",
+      "email": "taurstudios@gmail.com"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://taur-dev.github.io/trivialium/#app",
+      "name": "Trivialium",
+      "alternateName": [
+        "Trivialium - Trivia Trainer"
+      ],
+      "description": "Trivialium is a trivia game that doubles as a trainer, for iPhone and iPad, with Android in testing. Play a free Daily quiz, Classic, Blitz and Survival games, and short drills for speed and recall, then watch your stats show you getting better. More than 8,700 questions across 14 categories, all inside the app. Works offline. No account, no ads, no tracking. Pro is a one-time $6.99, with a free 7-day trial.",
+      "url": "https://taur-dev.github.io/trivialium/",
+      "image": "https://taur-dev.github.io/icons/trivialium.png",
+      "operatingSystem": "iOS 15.1 or later (iPhone and iPad)",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Trivia",
+      "genre": "Trivia",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "contentRating": "13+",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Trivia players, pub-quiz teams and quiz-show hopefuls"
+      },
+      "featureList": [
+        "The Daily: 10 questions a day, the same for everyone, easy to hard",
+        "Streaks, and a spoiler-free result to share as a row of squares",
+        "Classic: 10 questions, your categories and difficulty",
+        "Blitz: as many as you can in 60 seconds",
+        "Survival: a few lives, and the questions get harder as you go",
+        "Competitor mode: tighter timers and a cost for wrong answers",
+        "Speed Tap: a reaction drill",
+        "Today's workout: a Speed Tap warm-up, the Daily, then your coach's specialty set",
+        "Two coaches, Ari (philosophy) and Marie (science), to rotate or pin",
+        "Stats: accuracy over time, by category and difficulty, answer speed and trend",
+        "Every question you miss saved to your Review Deck",
+        "Light or dark look, backups to a file you keep, and an optional Daily reminder",
+        "Review Deck sessions, spaced so the answers stick (Pro)",
+        "Strike Two: knock out wrong answers when you're not sure (Pro)",
+        "Timeline: put four events in order (Pro)",
+        "Who Said It?: name the mind behind the words, then see where the quote came from (Pro)",
+        "Strengths: your categories side by side (Pro)",
+        "Speed against accuracy: where you're fast and right, and slow and wrong (Pro)",
+        "Six months of activity (Pro)",
+        "A drill-down for every category, with your most-missed questions (Pro)",
+        "Every question's history, and when it's due for review (Pro)",
+        "Export every answer as CSV or JSON (Pro)"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Trivialium (free)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Trivialium Pro, one-time purchase",
+          "price": "6.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/trivialium-trivia-trainer/id6840798161"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/trivialium-trivia-trainer/id6840798161"
+      ],
+      "screenshot": [
+        "https://taur-dev.github.io/trivialium/screens/trivialium-today.webp",
+        "https://taur-dev.github.io/trivialium/screens/trivialium-question.webp",
+        "https://taur-dev.github.io/trivialium/screens/trivialium-results.webp",
+        "https://taur-dev.github.io/trivialium/screens/trivialium-stats.webp",
+        "https://taur-dev.github.io/trivialium/screens/trivialium-drills.webp",
+        "https://taur-dev.github.io/trivialium/screens/trivialium-coaches.webp"
+      ],
+      "author": {
+        "@id": "https://taur-dev.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://taur-dev.github.io/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://taur-dev.github.io/trivialium/",
+      "url": "https://taur-dev.github.io/trivialium/",
+      "name": "Trivialium: a private, offline trivia trainer for iPhone and iPad",
+      "dateModified": "2026-12-08",
+      "about": {
+        "@id": "https://taur-dev.github.io/trivialium/#app"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Taur Studios",
+            "item": "https://taur-dev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Trivialium",
+            "item": "https://taur-dev.github.io/trivialium/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Trivialium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trivialium is a trivia game that doubles as a trainer. There's a free Daily quiz, game modes like Classic, Blitz and Survival, short drills for speed and recall, and stats that show you getting better over time. It runs on iPhone and iPad, and everything stays on your phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a trivia app without ads or a subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this is one. Trivialium has no ads and no subscription. It's free to download and play, and the optional Pro unlock is a single payment ($6.99 in the US). Nothing renews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's free and what's in Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free is the whole game: the Daily, Classic, Blitz, Survival and Competitor mode, the Speed Tap drill, today's workout, both coaches, your core stats, and a Review Deck that collects every question you miss. Pro adds Review Deck sessions on a spaced schedule, the Strike Two, Timeline and Who Said It? drills, the deep Stats views, and stats export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try Pro before I buy it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tap the button to start a free 7-day trial of Pro. Nothing is charged and nothing renews. When it ends, the Pro features lock again, your stats keep counting, and you can buy Pro once if you liked it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Daily work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every day there are 10 new questions, the same for everyone, running from easy to hard. Keep your streak going, and share your result as a row of squares that doesn't give the answers away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are there?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "More than 8,700, across 14 categories: General Knowledge, Geography, History, Science, Nature & Animals, Technology, Literature, Art & Culture, Music, Film & TV, Sports, Games, Food & Drink, and Philosophy. They're all inside the app, and new ones come with updates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, completely. Every question is built into the app, so it works on a plane or in a basement pub. The only time it goes online is to check a Pro purchase with the app store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the drills?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Short games for the skills behind good trivia. Speed Tap (free) is a reaction drill. With Pro: Strike Two has you knock out wrong answers when you're not sure, Timeline has you put four events in order, and Who Said It? has you name the person behind a famous quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who are the coaches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coach Ari and Coach Marie, a pair of history's great minds working as personal trainers. Today's coach keeps you company between sets with one-liners, and each one brings a specialty set in their subject. Turn them down to results-only, or off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the Review Deck?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every question you miss goes into your Review Deck. With Pro, you go back over them on a spaced schedule, so the answers you got wrong are the ones that stick."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there multiplayer or a leaderboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Trivialium is you against last month's you. Your stats stay on your phone, and nobody else sees them unless you share your Daily result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it on Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's in closed testing on Google Play right now. If you'd like to try it, email taurstudios@gmail.com with your Google account email and I'll add you to the test. It'll be on Google Play for everyone once testing wraps up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Trivialium runs on iPhone and iPad (iOS 15.1 or later)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to create an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There's no sign-up, no email, no password. Open the app and play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my data stored, and what if I get a new phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On your phone, and nowhere else. To move to a new phone, make a backup file in Settings, save it wherever you like, and restore it on the new device. If you delete the app without a backup, your stats go with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the questions come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most are written and checked for Trivialium. Some come from the Open Trivia Database (opentdb.com) under CC BY-SA 4.0, edited and re-categorised, and some facts come from Wikidata (CC0). Full credits are in the app under Settings, About & credits. If you spot a wrong answer, use Send feedback and I'll fix it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who makes Trivialium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I do. I'm Taur, and Taur Studios is my one-person studio. I make private, no-account apps, mostly for people who keep animals (Equine, Flock, Goat, Rabbit, Dog and Homestead Companion). Trivialium is the one I built for quiz night. Questions and ideas go to taurstudios@gmail.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand-link" href="../index.html">
+        <span class="mono"><span>TS</span></span>
+        <b>Taur Studios</b>
+      </a>
+      <span class="spacer"></span>
+      <a class="top-cta" href="#get">Get the app</a>
+    </div>
+  </div>
+
+  <main>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <img class="hero-icon" src="../icons/trivialium.png" alt="Trivialium app icon" />
+        <div class="eyebrow">Trivialium - Trivia Trainer</div>
+        <h1>Trivia that trains you. <span class="accent">Stats that stay on your phone.</span></h1>
+        <p class="lede">A daily 10-question quiz, quick games, and short drills for speed and recall, with stats that show you getting better. More than 8,700 questions are built in, so it works anywhere, even on a plane. No account, no ads, and nothing leaves your phone.</p>
+        <div class="chips">
+          <span class="chip">Works offline</span>
+          <span class="chip">No accounts</span>
+          <span class="chip">No ads</span>
+          <span class="chip">Free to play</span>
+        </div>
+        <div class="store-row">
+          <a class="store-btn" href="https://apps.apple.com/us/app/trivialium-trivia-trainer/id6840798161" target="_blank" rel="noopener">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            <span><small>Download on the</small><span class="lbl">App Store</span></span>
+          </a>
+          <!-- Android is in closed testing: this asks to join. When Play production is live,
+               set PLAY_LIVE = True in marketing/scripts/build-trivialium-page.py and rerun. -->
+          <a class="store-btn test" href="mailto:taurstudios@gmail.com?subject=Trivialium%20Android%20testing&body=Hi%2C%20I%27d%20like%20to%20test%20Trivialium%20on%20Android.%20My%20Google%20account%20email%20is%3A%20">
+            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg>
+            <span><small>Android: in testing</small><span class="lbl">Ask to join</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="phone p1"><img src="screens/trivialium-question.webp" alt="Trivialium question screen" loading="lazy" /></div>
+        <div class="phone p2"><img src="screens/trivialium-today.webp" alt="Trivialium Today screen" /></div>
+        <div class="phone p3"><img src="screens/trivialium-results.webp" alt="Trivialium Daily results" loading="lazy" /></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- At a glance: plain facts, for people and for search/AI assistants -->
+  <section id="facts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Trivialium at a glance</h2>
+        <p>The short version, in plain terms.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>What it is</dt><dd>A trivia game that doubles as a trainer. You play, it measures you, and it gives you short drills for the skills behind good trivia: recall, speed and knowing when to cut your losses.</dd>
+          <dt>Who it's for</dt><dd>Pub-quiz regulars, quiz-show hopefuls, and anyone who likes a daily brain workout. Casual by default, with depth if you want it.</dd>
+          <dt>Platforms</dt><dd>iPhone and iPad (iOS 15.1 or later) on the App Store. Android: in closed testing on Google Play. <span>Email me to join the test.</span></dd>
+          <dt>Price</dt><dd>Free to download and play. Optional Pro unlock: <strong>$6.99, one time</strong> (US price), and you can try it free for 7 days first. <span>No subscription.</span></dd>
+          <dt>Questions</dt><dd>More than 8,700 questions across 14 categories, from easy to champion level, plus timeline events and quotes for the drills. All of them ship inside the app.</dd>
+          <dt>Free includes</dt><dd>The Daily, Classic, Blitz, Survival and Competitor mode, the Speed Tap drill, today's workout, both coaches, your core stats, the Review Deck collecting your misses, backups and an optional Daily reminder.</dd>
+          <dt>Pro adds</dt><dd>Review Deck sessions on a spaced schedule, the Strike Two, Timeline and Who Said It? drills, the deep Stats views, and stats export as CSV or JSON.</dd>
+          <dt>Account</dt><dd>None. No sign-up, email or password.</dd>
+          <dt>Where your data lives</dt><dd>On your phone only. No cloud, no server, no leaderboards.</dd>
+          <dt>Ads &amp; tracking</dt><dd>None. No ads, no analytics or tracking SDKs.</dd>
+          <dt>Works offline</dt><dd>Yes, completely. It works on a plane.</dd>
+          <dt>Network use</dt><dd>Only to check a Pro purchase with the app store, under an anonymous ID. The app never downloads questions.</dd>
+          <dt>Age rating</dt><dd>13+ on the App Store.</dd>
+          <dt>Not included</dt><dd>Multiplayer, online leaderboards, or questions downloaded after install. New questions arrive with app updates.</dd>
+          <dt>Made by</dt><dd>Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit, Dog and Homestead Companion.</dd>
+          <dt>Page last updated</dt><dd>December 8, 2026</dd>
+        </dl>
+      </div>
+      <p class="updated">Prefer plain text? The same facts are at <a href="index.md">trivialium/index.md</a>.</p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Showcase -->
+  <section class="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A gym for your general knowledge</h2>
+        <p>Warm up, do the main set, finish with your coach's specialty. Swipe through a few of the screens.</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><div class="frame"><img src="screens/trivialium-today.webp" alt="Trivialium: Today screen with Coach Ari" loading="lazy" /></div><div class="cap">Today: your coach and today's workout</div></div>
+        <div class="shot"><div class="frame"><img src="screens/trivialium-question.webp" alt="Trivialium: A question mid-game" loading="lazy" /></div><div class="cap">Answer, then see why</div></div>
+        <div class="shot"><div class="frame"><img src="screens/trivialium-results.webp" alt="Trivialium: Daily results" loading="lazy" /></div><div class="cap">The Daily: 10 questions, same for everyone</div></div>
+        <div class="shot"><div class="frame"><img src="screens/trivialium-stats.webp" alt="Trivialium: Stats" loading="lazy" /></div><div class="cap">Your gains, against last month's you</div></div>
+        <div class="shot"><div class="frame"><img src="screens/trivialium-drills.webp" alt="Trivialium: Drills" loading="lazy" /></div><div class="cap">Drills for speed and recall</div></div>
+        <div class="shot"><div class="frame"><img src="screens/trivialium-coaches.webp" alt="Trivialium: The coaches" loading="lazy" /></div><div class="cap">Coach Ari and Coach Marie</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Features -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Play, measure, get better</h2>
+        <p>Casual by default. Depth for serious competitors when you want it.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+          <h3>The Daily</h3>
+          <p>Ten questions a day, the same for everyone, from easy to hard. Keep your streak and share your result as a row of squares, no spoilers.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Games</h3>
+          <p>Classic, Blitz against the clock, and Survival, where the questions get harder as you go. Turn on Competitor mode if you want wrong answers to sting.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Drills</h3>
+          <p>Speed Tap for reactions. With Pro: Strike Two, Timeline, and Who Said It? Short sets for the skills behind good trivia.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M16 4h5v5"/></svg></div>
+          <h3>Your stats</h3>
+          <p>Accuracy over time, by category and difficulty, and how fast you answer. Pro adds speed against accuracy, six months of activity and every question's history.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h12v16H4z"/><path d="M8 4V2h12v16h-4"/></svg></div>
+          <h3>The Review Deck</h3>
+          <p>Every question you miss lands in your Review Deck. With Pro, you go back over them on a spaced schedule so they stick.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+          <h3>Your coaches</h3>
+          <p>Coach Ari and Coach Marie keep you company between sets with one-liners, and each brings a specialty set. Turn them down, or off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free to play. Pro is one payment.</h2>
+        <p>The Daily and every game mode are free, with no time limit and no account. Try Pro free for 7 days, then pay once if you want to keep it.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Free</h3>
+          <div class="tag">Free forever</div>
+          <ul>
+            <li>The Daily: 10 questions a day, the same for everyone, easy to hard</li>
+            <li>Streaks, and a spoiler-free result to share as a row of squares</li>
+            <li>Classic: 10 questions, your categories and difficulty</li>
+            <li>Blitz: as many as you can in 60 seconds</li>
+            <li>Survival: a few lives, and the questions get harder as you go</li>
+            <li>Competitor mode: tighter timers and a cost for wrong answers</li>
+            <li>Speed Tap: a reaction drill</li>
+            <li>Today&#x27;s workout: a Speed Tap warm-up, the Daily, then your coach&#x27;s specialty set</li>
+            <li>Two coaches, Ari (philosophy) and Marie (science), to rotate or pin</li>
+            <li>Stats: accuracy over time, by category and difficulty, answer speed and trend</li>
+            <li>Every question you miss saved to your Review Deck</li>
+            <li>Light or dark look, backups to a file you keep, and an optional Daily reminder</li>
+          </ul>
+        </div>
+        <div class="tier pro">
+          <h3>Pro</h3>
+          <div class="tag">$6.99, one time (US) · 7-day free trial</div>
+          <ul>
+            <li>Review Deck sessions, spaced so the answers stick</li>
+            <li>Strike Two: knock out wrong answers when you&#x27;re not sure</li>
+            <li>Timeline: put four events in order</li>
+            <li>Who Said It?: name the mind behind the words, then see where the quote came from</li>
+            <li>Strengths: your categories side by side</li>
+            <li>Speed against accuracy: where you&#x27;re fast and right, and slow and wrong</li>
+            <li>Six months of activity</li>
+            <li>A drill-down for every category, with your most-missed questions</li>
+            <li>Every question&#x27;s history, and when it&#x27;s due for review</li>
+            <li>Export every answer as CSV or JSON</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiers-note">The store shows your local price. Pro is a one-time purchase, not a subscription, and the trial never charges you.</p>
+    </div>
+  </section>
+
+  <!-- Privacy band -->
+  <section class="privacy">
+    <div class="wrap">
+      <div>
+        <h2>Your answers stay on your phone. Full stop.</h2>
+        <p>Most trivia apps want an account, show ads between questions, and send your play data somewhere. Trivialium doesn't. I build these apps on my own, and how you did on Tuesday's Daily is your business.</p>
+        <p>Every question ships inside the app, so it never downloads anything to play. The only time it goes online is to check a Pro purchase with the app store, under an anonymous ID.</p>
+      </div>
+      <ul class="promise-list">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No account required.</strong> Open the app and play.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No subscription.</strong> The app is free; Pro is a single one-time unlock.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No ads, no analytics SDKs.</strong> The app doesn't phone home.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>Fully offline.</strong> Thousands of questions built in. Plane mode is fine.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions, answered</h2></div>
+      <div class="faq-list">
+        <details open>
+          <summary>What is Trivialium? <span class="plus">+</span></summary>
+          <p>Trivialium is a trivia game that doubles as a trainer. There's a free Daily quiz, game modes like Classic, Blitz and Survival, short drills for speed and recall, and stats that show you getting better over time. It runs on iPhone and iPad, and everything stays on your phone.</p>
+        </details>
+        <details>
+          <summary>Is there a trivia app without ads or a subscription? <span class="plus">+</span></summary>
+          <p>Yes, this is one. Trivialium has no ads and no subscription. It's free to download and play, and the optional Pro unlock is a single payment ($6.99 in the US). Nothing renews.</p>
+        </details>
+        <details>
+          <summary>What's free and what's in Pro? <span class="plus">+</span></summary>
+          <p>Free is the whole game: the Daily, Classic, Blitz, Survival and Competitor mode, the Speed Tap drill, today's workout, both coaches, your core stats, and a Review Deck that collects every question you miss. Pro adds Review Deck sessions on a spaced schedule, the Strike Two, Timeline and Who Said It? drills, the deep Stats views, and stats export.</p>
+        </details>
+        <details>
+          <summary>Can I try Pro before I buy it? <span class="plus">+</span></summary>
+          <p>Yes. Tap the button to start a free 7-day trial of Pro. Nothing is charged and nothing renews. When it ends, the Pro features lock again, your stats keep counting, and you can buy Pro once if you liked it.</p>
+        </details>
+        <details>
+          <summary>How does the Daily work? <span class="plus">+</span></summary>
+          <p>Every day there are 10 new questions, the same for everyone, running from easy to hard. Keep your streak going, and share your result as a row of squares that doesn't give the answers away.</p>
+        </details>
+        <details>
+          <summary>How many questions are there? <span class="plus">+</span></summary>
+          <p>More than 8,700, across 14 categories: General Knowledge, Geography, History, Science, Nature &amp; Animals, Technology, Literature, Art &amp; Culture, Music, Film &amp; TV, Sports, Games, Food &amp; Drink, and Philosophy. They're all inside the app, and new ones come with updates.</p>
+        </details>
+        <details>
+          <summary>Does it work offline? <span class="plus">+</span></summary>
+          <p>Yes, completely. Every question is built into the app, so it works on a plane or in a basement pub. The only time it goes online is to check a Pro purchase with the app store.</p>
+        </details>
+        <details>
+          <summary>What are the drills? <span class="plus">+</span></summary>
+          <p>Short games for the skills behind good trivia. Speed Tap (free) is a reaction drill. With Pro: Strike Two has you knock out wrong answers when you're not sure, Timeline has you put four events in order, and Who Said It? has you name the person behind a famous quote.</p>
+        </details>
+        <details>
+          <summary>Who are the coaches? <span class="plus">+</span></summary>
+          <p>Coach Ari and Coach Marie, a pair of history's great minds working as personal trainers. Today's coach keeps you company between sets with one-liners, and each one brings a specialty set in their subject. Turn them down to results-only, or off.</p>
+        </details>
+        <details>
+          <summary>What's the Review Deck? <span class="plus">+</span></summary>
+          <p>Every question you miss goes into your Review Deck. With Pro, you go back over them on a spaced schedule, so the answers you got wrong are the ones that stick.</p>
+        </details>
+        <details>
+          <summary>Is there multiplayer or a leaderboard? <span class="plus">+</span></summary>
+          <p>No. Trivialium is you against last month's you. Your stats stay on your phone, and nobody else sees them unless you share your Daily result.</p>
+        </details>
+        <details>
+          <summary>Is it on Android? <span class="plus">+</span></summary>
+          <p>It's in closed testing on Google Play right now. If you'd like to try it, email <a href="mailto:taurstudios@gmail.com">taurstudios@gmail.com</a> with your Google account email and I'll add you to the test. It'll be on Google Play for everyone once testing wraps up.</p>
+        </details>
+        <details>
+          <summary>Does it work on iPad? <span class="plus">+</span></summary>
+          <p>Yes. Trivialium runs on iPhone and iPad (iOS 15.1 or later).</p>
+        </details>
+        <details>
+          <summary>Do I need to create an account? <span class="plus">+</span></summary>
+          <p>No. There's no sign-up, no email, no password. Open the app and play.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored, and what if I get a new phone? <span class="plus">+</span></summary>
+          <p>On your phone, and nowhere else. To move to a new phone, make a backup file in Settings, save it wherever you like, and restore it on the new device. If you delete the app without a backup, your stats go with it.</p>
+        </details>
+        <details>
+          <summary>Where do the questions come from? <span class="plus">+</span></summary>
+          <p>Most are written and checked for Trivialium. Some come from the Open Trivia Database (opentdb.com) under CC BY-SA 4.0, edited and re-categorised, and some facts come from Wikidata (CC0). Full credits are in the app under Settings, About &amp; credits. If you spot a wrong answer, use Send feedback and I'll fix it.</p>
+        </details>
+        <details>
+          <summary>Who makes Trivialium? <span class="plus">+</span></summary>
+          <p>I do. I'm Taur, and Taur Studios is my one-person studio. I make private, no-account apps, mostly for people who keep animals (Equine, Flock, Goat, Rabbit, Dog and Homestead Companion). Trivialium is the one I built for quiz night. Questions and ideas go to <a href="mailto:taurstudios@gmail.com">taurstudios@gmail.com</a>.</p>
+        </details>
+      </div>
+      <p class="updated">Last updated December 8, 2026.</p>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" id="get">
+    <div class="wrap">
+      <h2>Start today's workout</h2>
+      <p>Free on iPhone and iPad. On Android? Ask to join the test. No account, no ads, no tracking.</p>
+      <div class="store-row">
+        <a class="store-btn" href="https://apps.apple.com/us/app/trivialium-trivia-trainer/id6840798161" target="_blank" rel="noopener">
+          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span><small>Download on the</small><span class="lbl">App Store</span></span>
+        </a>
+        <!-- Android is in closed testing: this asks to join. When Play production is live,
+             set PLAY_LIVE = True in marketing/scripts/build-trivialium-page.py and rerun. -->
+        <a class="store-btn test" href="mailto:taurstudios@gmail.com?subject=Trivialium%20Android%20testing&body=Hi%2C%20I%27d%20like%20to%20test%20Trivialium%20on%20Android.%20My%20Google%20account%20email%20is%3A%20">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg>
+          <span><small>Android: in testing</small><span class="lbl">Ask to join</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <a href="../index.html">All Taur Studios apps</a>
+      <a href="https://taur-dev.github.io/legal/trivialium-privacy.html" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://taur-dev.github.io/legal/trivialium-terms.html" target="_blank" rel="noopener">Terms</a>
+      <a href="https://taur-dev.github.io/legal/trivialium-support.html" target="_blank" rel="noopener">Support</a>
+      <a href="mailto:taurstudios@gmail.com">Contact</a>
+      <div class="copy">&copy; 2026 Taur Studios. Your data stays on your device.</div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter: privacy-friendly, cookieless view counter. -->
+  <script data-goatcounter="https://taur.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
