@@ -6,14 +6,14 @@
 - App Store (iPhone): https://apps.apple.com/us/app/rabbit-companion/id6816761565
 - Google Play (Android): https://play.google.com/store/apps/details?id=com.taurstudios.rabbitcompanion
 - Developer: Taur Studios (https://taur-dev.github.io/), taurstudios@gmail.com
-- Last updated: 2026-11-04
+- Last updated: 2026-12-13
 
 ## At a glance
 
 - **What it is:** A record-keeping app for rabbit keepers: rabbit profiles, daily care check-ins with a GI stasis alert, weights, feed, fiber, shows, money and a journal. Pro adds health and medication tracking, and breeding, kindling and kit records.
 - **Who it's for:** Every kind of rabbit keeper: a single house rabbit, a working meat colony, Angora and other fiber rabbits, ARBA show rabbits, breeders, and 4-H members. Any breed.
 - **Platforms:** iPhone (iOS 15.1 or later) and Android. There's no iPad-specific layout.
-- **Price:** Free to download and use. Optional Pro unlock: $9.99, one time (US price). No subscription.
+- **Price:** Free to download and use. Optional Pro unlock: $9.99, one time (US price). No subscription. Try Pro free for 14 days first.
 - **Free includes:** Unlimited rabbits, daily care with GI stasis alerts, basic litter records, weights with ADG, feed log and inventory, fiber harvests and grooming, show records, expenses and income, journal, local weather, a care knowledge base, PDF rabbit profiles, and backups.
 - **Pro adds:** Health events and medication tracking with meat withdrawal warnings, the breeding dashboard and colony calendar, per-kit records, nest-box and rebreed reminders, growth charts, the FCR calculator, profit-and-loss reports, photos on journal and show records, a 4-H project book PDF, and CSV export.
 - **Account:** None. No sign-up, email or password.
@@ -23,7 +23,7 @@
 - **Network use:** Only two optional, feature-tied things: checking a Pro purchase with the app store, and a local forecast when you view weather (your approximate location goes to Open-Meteo, which doesn't keep it).
 - **Backups:** A backup of the whole rabbitry, optionally password-protected, saved wherever you choose and restorable on a new phone.
 - **Not included:** Cloud sync or sharing records between people, veterinary advice, and an iPad layout. Health tracking is part of Pro, not the free version.
-- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat and Homestead Companion.
+- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Dog, Cat and Homestead Companion, and the Trivialium trivia trainer.
 
 ## Free version (no time limit)
 
@@ -72,6 +72,10 @@ All of them. You set each rabbit's purpose as pet, meat, fiber, show, breeder or
 ### What's free and what's in Pro?
 
 Free covers everyday care: unlimited rabbit profiles, daily care check-ins with GI stasis alerts, basic litter records, weights with ADG, feed and inventory, fiber and grooming, show records, expenses and income, the journal, weather, the knowledge base, PDF profiles and backups. Pro adds health events and medication tracking with meat withdrawal warnings, the breeding dashboard and calendar, per-kit records, nest-box and rebreed reminders, growth charts, the FCR calculator, profit-and-loss reports, photos, the 4-H project book PDF and CSV export.
+
+### Can I try Pro before I buy it?
+
+Yes. You can try everything in Pro free for 14 days, once. Nothing is charged and nothing renews. When the 14 days are up, nothing you added is deleted: your Pro records turn read-only, and Pro tools like the profit-and-loss report and the 4-H project book lock until you buy Pro, which is $9.99 once in the US.
 
 ### Is health and medication tracking free?
 

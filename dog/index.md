@@ -6,14 +6,14 @@
 - App Store (iPhone): https://apps.apple.com/us/app/dog-companion-dog-records/id6820267896
 - Google Play (Android): https://play.google.com/store/apps/details?id=com.taurstudios.dogcompanion
 - Developer: Taur Studios (https://taur-dev.github.io/), taurstudios@gmail.com
-- Last updated: 2026-11-15
+- Last updated: 2026-12-13
 
 ## At a glance
 
 - **What it is:** A record-keeping app for dogs: profiles, health, care, documents and reminders for every dog you own. Pro adds breeding, litters, buyers and shows for breeders and exhibitors.
 - **Who it's for:** Any dog owner, from one rescue mutt to a houseful, plus small breeders and exhibitors. Any breed or mix.
 - **Platforms:** iPhone and iPad (iOS 15.1 or later) and Android.
-- **Price:** Free to download and use. Optional Pro unlock: $14.99, one time (US price). No subscription.
+- **Price:** Free to download and use. Optional Pro unlock: $14.99, one time (US price). No subscription. Try Pro free for 14 days first.
 - **Free includes:** Unlimited dogs, vaccines, preventives, medications with dose reminders, vet visits, weights, documents and contacts, feeding, grooming, walks and training, tasks, journal and photos, expenses, walk conditions, a knowledge base, the heat log, sitter sheet, lost-dog flyer and vet summary PDFs, App Lock, CSV export and backups.
 - **Pro adds:** Progesterone tracking, breedings and due dates, whelping mode, litters and puppy weights, a puppy care schedule, health clearances and pedigrees, buyers, waitlists and placements with a go-home packet, show entries, points and championship progress, income and litter profit and loss, and a kennel calendar.
 - **Account:** None. No sign-up, email or password.
@@ -24,7 +24,7 @@
 - **Privacy extras:** Health, contacts, money and buyer records are encrypted on your phone, and App Lock can put them behind Face ID or your fingerprint.
 - **Backups:** A backup of every dog, optionally password-protected, saved wherever you choose and restorable on a new phone.
 - **Not included:** Cloud sync or sharing records between people, veterinary advice, and official registry records. Show progress is a helper, not your AKC or UKC record.
-- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit and Homestead Companion.
+- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit, Cat and Homestead Companion, and the Trivialium trivia trainer.
 
 ## Free version (no time limit)
 
@@ -70,6 +70,10 @@ Yes, this is one. Dog Companion is free to download and use, with no time limit.
 ### What's free and what's in Pro?
 
 Free is complete records for every dog: health, vaccines and preventives, medications, vet visits, weights, documents, contacts, reminders, feeding, grooming, walks, tasks, journal, photos, expenses, the knowledge base, the heat log, printable sitter sheets, lost-dog flyers and vet summaries, App Lock, CSV export and backups. Pro is for breeding and showing: progesterone, breedings, whelping, litters and puppies, clearances and pedigrees, buyers and placements, show points and championship progress, and kennel finances.
+
+### Can I try Pro before I buy it?
+
+Yes. You can try everything in Pro free for 14 days, once. Nothing is charged and nothing renews. When the 14 days are up, nothing you added is deleted: your Pro records turn read-only, and Pro tools like the pedigree PDF and the go-home packet lock until you buy Pro, which is $14.99 once in the US.
 
 ### I just have one dog. Do I need Pro?
 
@@ -117,7 +121,7 @@ Yes. It only goes online for optional things: checking a Pro purchase with the a
 
 ### I have a cat too. Is there an app for that?
 
-Cat Companion is on the way, and Critter Companion will cover a mixed household of dogs, cats, houseplants and more. Both are in testing now.
+Yes. Cat Companion is the same idea for cats, free for every cat you own, with a daily litter box check, and Pro tools for cat breeders and exhibitors.
 
 ### Who makes Dog Companion?
 
@@ -125,6 +129,7 @@ I do. I'm Taur, and Taur Studios is my one-person studio. I build private, no-ac
 
 ## Related apps from Taur Studios
 
+- Cat Companion: https://taur-dev.github.io/cat/
 - Rabbit Companion: https://taur-dev.github.io/rabbit/
 - Goat Companion: https://taur-dev.github.io/goat/
 - Flock Companion (poultry): https://taur-dev.github.io/flock/

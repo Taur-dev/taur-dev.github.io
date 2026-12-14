@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Companion: private cat health and breeding records for iPhone and Android</title>
+  <meta name="description" content="Cat Companion is a free cat record-keeping app for iPhone, iPad and Android. Keep a daily litter box check, vaccines, flea and worming treatments, medications, vet visits, weights, documents and reminders for every cat, plus feeding, grooming, expenses and printable sitter sheets and lost-cat flyers. Pro adds breeding, queening, kittens, buyers and CFA and TICA show records for breeders and exhibitors. No account, no ads, no subscription, and it never asks for your location. Pro is a one-time $14.99." />
+  <link rel="canonical" href="https://taur-dev.github.io/cat/" />
+  <!-- Plain-text twin of this page for AI assistants and other tools -->
+  <link rel="alternate" type="text/markdown" href="https://taur-dev.github.io/cat/index.md" title="Cat Companion facts (Markdown)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cat Companion" />
+  <meta property="og:description" content="Every cat, every vaccine, every litter box check, kept privately on your phone. No accounts, no ads, no tracking." />
+  <meta property="og:url" content="https://taur-dev.github.io/cat/" />
+  <meta property="og:image" content="https://taur-dev.github.io/icons/cat.png" />
+  <meta name="theme-color" content="#1C1A17" />
+  <link rel="icon" href="../icons/cat.png" />
+
+  <!--
+  Cat Companion landing page. Built by marketing/scripts/build-cat-page.py from
+  one set of facts, so the visible FAQ, the JSON-LD FAQPage and index.md always
+  say the same thing. Free vs Pro reflects the live app (v1.1.0).
+  -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1C1A17;
+      --bg-card:   #2A2620;
+      --bg-hover:  #302C28;
+      --border:    #3A3530;
+      --gold:      #C09A5B;
+      --gold-lt:   #E6C77E;
+      --text:      #F5F0E8;
+      --muted:     #A89880;
+      --dim:       #6B6058;
+      --maxw:      1080px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ---- Top bar ---- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(28,26,23,0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar .wrap { display: flex; align-items: center; gap: 0.7rem; height: 58px; }
+    .brand-link { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .mono {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: radial-gradient(circle at 50% 40%, #2e2a24 0%, #181613 100%);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mono span {
+      font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 0.95rem;
+      background: linear-gradient(180deg, #FAE9A5 0%, #E6C760 40%, #A8782C 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-link b { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+    .topbar .spacer { margin-left: auto; }
+    .topbar .top-cta {
+      font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 0.42rem 0.85rem;
+      transition: border-color .15s, background .15s;
+    }
+    .topbar .top-cta:hover { border-color: var(--gold); background: var(--bg-hover); }
+
+    /* ---- Hero ---- */
+    .hero { position: relative; overflow: hidden; padding: 3.5rem 0 2.5rem; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(60% 70% at 50% -10%, rgba(192,154,91,0.16) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.5rem; align-items: center; }
+    .hero-copy { max-width: 540px; }
+    .hero-icon {
+      width: 76px; height: 76px; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5); margin-bottom: 1.1rem;
+    }
+    .eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    h1 { font-size: 2.7rem; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+    h1 .accent { color: var(--gold-lt); }
+    .lede { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.5rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem; }
+    .chip {
+      font-size: 0.74rem; font-weight: 600; color: var(--gold-lt);
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.7rem;
+      background: rgba(192,154,91,0.06);
+    }
+
+    .store-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none;
+      font-weight: 600; color: var(--text); background: #211E1A;
+      border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1.05rem;
+      transition: border-color .15s, background .15s, transform .05s;
+    }
+    .store-btn:hover { border-color: var(--gold); background: #2b2722; }
+    .store-btn:active { transform: translateY(1px); }
+    .store-btn svg { width: 22px; height: 22px; fill: var(--gold-lt); flex-shrink: 0; }
+    .store-btn small { display: block; font-size: 0.62rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .store-btn .lbl { font-size: 0.98rem; line-height: 1.05; }
+
+    /* hero device cluster */
+    .hero-art { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 360px; }
+    .phone {
+      border-radius: 28px; border: 1px solid var(--border); background: #100E0C;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.55); overflow: hidden;
+    }
+    .phone img { display: block; width: 100%; height: auto; }
+    .hero-art .p1 { width: 200px; transform: translateY(8px) rotate(-5deg); z-index: 1; }
+    .hero-art .p2 { width: 224px; transform: translateY(-14px); z-index: 3; margin: 0 -26px; position: relative; }
+    .hero-art .p3 { width: 200px; transform: translateY(8px) rotate(5deg); z-index: 1; }
+
+    /* ---- Section scaffolding ---- */
+    section { padding: 3.2rem 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.2rem; }
+    .section-head h2 { font-size: 1.9rem; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ---- Screenshot showcase ---- */
+    .showcase { background: linear-gradient(180deg, transparent, rgba(192,154,91,0.04), transparent); }
+    .shots { display: flex; gap: 1rem; overflow-x: auto; padding: 0.5rem 0 1.2rem; scroll-snap-type: x mandatory;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .shots::-webkit-scrollbar { height: 6px; }
+    .shots::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .shot { scroll-snap-align: center; flex-shrink: 0; width: 234px; }
+    .shot .frame {
+      border-radius: 22px; border: 1px solid var(--border); background: #100E0C;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45); overflow: hidden;
+    }
+    .shot .frame img { display: block; width: 100%; height: auto; }
+    .shot .cap { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 0.7rem; font-weight: 500; }
+
+    /* ---- Features ---- */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .feat {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.4rem 1.35rem; transition: border-color .15s, transform .15s;
+    }
+    .feat:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .feat .ic { width: 38px; height: 38px; border-radius: 10px; background: rgba(192,154,91,0.12);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .feat .ic svg { width: 20px; height: 20px; stroke: var(--gold-lt); fill: none; stroke-width: 1.8; }
+    .feat h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .feat p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---- Privacy band ---- */
+    .privacy { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .privacy .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: center; }
+    .privacy h2 { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .privacy p { color: var(--muted); margin-bottom: 0.7rem; }
+    .privacy .promise-list { list-style: none; display: grid; gap: 0.7rem; }
+    .privacy .promise-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.96rem; }
+    .privacy .promise-list svg { width: 20px; height: 20px; fill: none; stroke: #8FB98F; stroke-width: 2; flex-shrink: 0; margin-top: 1px; }
+
+    /* ---- FAQ ---- */
+    .faq-list { max-width: 740px; margin: 0 auto; display: grid; gap: 0.7rem; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0 1.2rem; transition: border-color .15s;
+    }
+    details[open] { border-color: var(--gold); }
+    summary { list-style: none; cursor: pointer; padding: 1.05rem 0; font-weight: 600; font-size: 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary .plus { color: var(--gold-lt); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+    details[open] summary .plus { transform: rotate(45deg); }
+    details p { color: var(--muted); font-size: 0.94rem; padding: 0 0 1.1rem; }
+    details p a { color: var(--gold-lt); }
+
+    /* ---- Final CTA ---- */
+    .final { text-align: center; }
+    .final h2 { font-size: 2rem; margin-bottom: 0.7rem; }
+    .final p { color: var(--muted); margin-bottom: 1.6rem; }
+    .final .store-row { justify-content: center; }
+
+    /* ---- Footer ---- */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; justify-content: center; text-align: center; }
+    footer a { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    footer .copy { width: 100%; color: var(--dim); font-size: 0.78rem; margin-top: 0.3rem; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-art { order: 2; min-height: 320px; }
+      h1 { font-size: 2.2rem; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .privacy .wrap { grid-template-columns: 1fr; gap: 1.6rem; }
+    }
+    @media (max-width: 520px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.95rem; }
+      .hero-art .p1, .hero-art .p3 { display: none; }
+      .hero-art .p2 { width: 230px; margin: 0; transform: none; }
+    }
+
+    /* ---- At a glance (fact sheet) ---- */
+    .facts { max-width: 860px; margin: 0 auto; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg-card); }
+    .facts dl { display: grid; grid-template-columns: 210px 1fr; }
+    .facts dt, .facts dd { padding: 0.85rem 1.25rem; border-top: 1px solid var(--border); font-size: 0.94rem; }
+    .facts dt { color: var(--gold-lt); font-weight: 600; }
+    .facts dd { color: var(--text); }
+    .facts dd span { color: var(--muted); }
+    .facts dl > :nth-child(1), .facts dl > :nth-child(2) { border-top: none; }
+
+    /* ---- Free vs Pro ---- */
+    .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 960px; margin: 0 auto; }
+    .tier { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem 1.4rem; }
+    .tier.pro { border-color: var(--gold); }
+    .tier h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .tier .tag { color: var(--gold-lt); font-size: 0.86rem; font-weight: 600; margin-bottom: 1rem; }
+    .tier ul { list-style: none; display: grid; gap: 0.5rem; }
+    .tier li { color: var(--muted); font-size: 0.92rem; padding-left: 1.1rem; position: relative; }
+    .tier li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .tiers-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 1.2rem; }
+
+    @media (max-width: 860px) { .tiers { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .facts dl { grid-template-columns: 1fr; }
+      .facts dd { border-top: none; padding-top: 0; }
+    }
+
+    .updated { text-align: center; color: var(--dim); font-size: 0.82rem; margin-top: 1rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://taur-dev.github.io/#org",
+      "name": "Taur Studios",
+      "url": "https://taur-dev.github.io/",
+      "email": "taurstudios@gmail.com"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://taur-dev.github.io/cat/#app",
+      "name": "Cat Companion",
+      "alternateName": [
+        "Cat Companion: Cat Records"
+      ],
+      "description": "Cat Companion is a free cat record-keeping app for iPhone, iPad and Android. Keep a daily litter box check, vaccines, flea and worming treatments, medications, vet visits, weights, documents and reminders for every cat, plus feeding, grooming, expenses and printable sitter sheets and lost-cat flyers. Pro adds breeding, queening, kittens, buyers and CFA and TICA show records for breeders and exhibitors. No account, no ads, no subscription, and it never asks for your location. Pro is a one-time $14.99.",
+      "url": "https://taur-dev.github.io/cat/",
+      "image": "https://taur-dev.github.io/icons/cat.png",
+      "operatingSystem": "iOS 15.1 or later (iPhone and iPad), Android",
+      "applicationCategory": "LifestyleApplication",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Cat owners, breeders and show exhibitors"
+      },
+      "featureList": [
+        "Unlimited cat profiles: breed or domestic, birthday (or a best guess), indoor or outdoor, coat, microchip, registration and photos",
+        "Blood type and FeLV/FIV status on the profile, and titles so the full name reads right",
+        "A daily litter box check, per cat or for a shared box: pee, poop, straining, going outside the box, vomit or hairballs, eating and drinking",
+        "A red \"call your vet now\" card when a check shows straining with little or no pee, with a button to call them",
+        "Vaccines (FVRCP, rabies, FeLV and others), flea and worming treatments, and medications with dose reminders",
+        "Vet visits, health events, and weight and body condition charts",
+        "Documents and contacts: your vet, emergency vet, groomer and sitter",
+        "Reminders for everything that's due, scheduled on your phone",
+        "Food and feeding plans with a \"runs out on\" estimate",
+        "Grooming log, and tasks with catch-up when you fall behind",
+        "Journal (with a play and enrichment tag) and photo gallery",
+        "Expenses by cat and category, cat litter included",
+        "A knowledge base: urinary blockage, lilies and other toxins, vaccines, senior care, kitten weights, blood types, CFA and TICA titles and more",
+        "Pet sitter sheet, lost-cat flyer and vet summary PDFs",
+        "Voice input: dictate notes instead of typing",
+        "App Lock, CSV export, and backups (optionally password-protected)",
+        "Breedings and stud services, with a blood type check on every pairing (Pro)",
+        "A pregnancy timeline, queening prep and queening mode (Pro)",
+        "Litters and kittens, with daily weights and weight alerts (Pro)",
+        "A kitten care schedule that fills your task list (Pro)",
+        "Health clearances and pedigrees (on screen and as a PDF) (Pro)",
+        "Buyers, waitlists, deposits and placements, with a go-home packet PDF (Pro)",
+        "CFA and TICA ring results, title progress and judge history (Pro)",
+        "Income, litter profit and loss, and a yearly cattery summary (Pro)",
+        "A cattery calendar you can export (Pro)"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Cat Companion (free)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Cat Companion Pro, one-time purchase",
+          "price": "14.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/cat-companion-cat-records/id6820268247",
+        "https://play.google.com/store/apps/details?id=com.taurstudios.catcompanion"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/cat-companion-cat-records/id6820268247",
+        "https://play.google.com/store/apps/details?id=com.taurstudios.catcompanion"
+      ],
+      "screenshot": [
+        "https://taur-dev.github.io/cat/screens/cat-home.webp",
+        "https://taur-dev.github.io/cat/screens/cat-urinary.webp",
+        "https://taur-dev.github.io/cat/screens/cat-health.webp",
+        "https://taur-dev.github.io/cat/screens/cat-knowledge.webp",
+        "https://taur-dev.github.io/cat/screens/cat-food.webp",
+        "https://taur-dev.github.io/cat/screens/cat-expenses.webp",
+        "https://taur-dev.github.io/cat/screens/cat-breeding.webp"
+      ],
+      "author": {
+        "@id": "https://taur-dev.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://taur-dev.github.io/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://taur-dev.github.io/cat/",
+      "url": "https://taur-dev.github.io/cat/",
+      "name": "Cat Companion: private cat health and breeding records for iPhone and Android",
+      "dateModified": "2026-12-13",
+      "about": {
+        "@id": "https://taur-dev.github.io/cat/#app"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Taur Studios",
+            "item": "https://taur-dev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cat Companion",
+            "item": "https://taur-dev.github.io/cat/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Cat Companion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cat Companion is a private record-keeping app for cats, on iPhone, iPad and Android. It keeps a daily litter box check, health, care, documents and reminders for every cat you own, and Pro adds breeding, kittens, buyers and show records for breeders and exhibitors. Everything is stored on your phone, and there's no account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a cat app without a subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this is one. Cat Companion is free to download and use, with no time limit. The optional Pro unlock is a one-time purchase ($14.99 in the US). There are no monthly or yearly fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's free and what's in Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free is complete records for every cat: the daily litter box check, vaccines, flea and worming treatments, medications, vet visits, weights, documents, contacts, reminders, feeding, grooming, tasks, journal, photos, expenses, the knowledge base, printable sitter sheets, lost-cat flyers and vet summaries, App Lock, CSV export and backups. Pro is for breeding and showing: breedings with a blood type check, queening, litters and kittens, clearances and pedigrees, buyers and placements, CFA and TICA ring results and title progress, and cattery finances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try Pro before I buy it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can try everything in Pro free for 14 days, once. Nothing is charged and nothing renews. When the 14 days are up, nothing you added is deleted: your Pro records turn read-only, and Pro tools like the pedigree PDF and the go-home packet lock until you buy Pro, which is $14.99 once in the US."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I just have one cat. Do I need Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Pro is only for breeders and exhibitors. Everything a cat owner needs, from vaccine reminders and the daily litter box check to the lost-cat flyer, is in the free version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the daily litter box check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One quick screen, per cat or for a shared household box: pee, poop, straining, going outside the box, vomit or hairballs, eating and drinking. If a check shows straining with little or no pee, a red card tells you to call your vet now, with a button to call them. Gentler cards cover not eating, a few days of vomiting, or drinking more. It's a reminder to act, not a diagnosis. A daily reminder is there if you want it, and off unless you turn it on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it remind me about vaccines, flea and worming treatments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in the free version. Log a vaccine or treatment and the app works out when the next one is due and reminds you on your phone. Medications get dose reminders too, and anything overdue shows up in a catch-up list on the home screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it make a lost-cat flyer or a sheet for my pet sitter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, both free. Cat Companion makes a pet sitter sheet (including what a normal litter box looks like), a lost-cat flyer and a vet summary as PDFs from the records you already keep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it know which plants are toxic to cats, like lilies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A built-in knowledge base covers lilies and other toxins, urinary blockage, vaccines, senior care, kitten weights, blood types, CFA and TICA titles and more, and it works offline. It's a reference, not a diagnosis. If you're worried, call your vet or an emergency vet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I dictate notes instead of typing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Note fields have a microphone button. Your phone's own speech recognition turns what you say into text, on the device where the phone supports it, and Cat Companion never collects the audio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it good for cat breeders?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, that's what Pro is for. Record breedings and stud services with a blood type check on every pairing, follow the pregnancy timeline, run queening mode, keep daily kitten weights with alerts, generate a kitten care schedule, and manage buyers, waitlists, deposits and placements with a go-home packet PDF. Litter profit and loss and a yearly cattery summary are included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it track CFA and TICA show results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with Pro. Log ring results, follow title progress and keep your judge history. Progress is a helper, not your official record, so always check with the registry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Cat Companion need my location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It never asks for your location. There's no weather or map feature, so it has no use for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Cat Companion runs on iPhone and iPad (iOS 15.1 or later) and on Android phones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to create an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There's no sign-up, no email, no password. You open the app and your records live on your phone from the first tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my data stored, and what if I get a new phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On your phone, and nowhere else. Health, contacts, money and buyer records are encrypted there, and App Lock can put them behind Face ID or your fingerprint. To move to a new phone, make a backup (password-protected if you like), save it wherever you choose, and restore it on the new device. If you delete the app without a backup, your records go with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It only goes online to check a Pro purchase with the app store, and for your phone's own speech recognition when you dictate a note."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have a dog too. Is there an app for that?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dog Companion is the same idea for dogs, free for every dog you own, with Pro tools for dog breeders and exhibitors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who makes Cat Companion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I do. I'm Taur, and Taur Studios is my one-person studio. I build private, no-account apps for people who keep animals, including Equine, Flock, Goat, Rabbit, Dog and Homestead Companion. Questions and ideas go to taurstudios@gmail.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand-link" href="../index.html">
+        <span class="mono"><span>TS</span></span>
+        <b>Taur Studios</b>
+      </a>
+      <span class="spacer"></span>
+      <a class="top-cta" href="#get">Get the app</a>
+    </div>
+  </div>
+
+  <main>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <img class="hero-icon" src="../icons/cat.png" alt="Cat Companion app icon" />
+        <div class="eyebrow">Cat Companion</div>
+        <h1>Every cat, every vaccine, <span class="accent">kept on your phone, not a server.</span></h1>
+        <p class="lede">Booster due dates, the rabies certificate, what the litter box looked like this morning, which food is about to run out. Cat Companion keeps all of it for every cat you own, free. If you breed or show, Pro adds litters, buyers and ring results. All of it stays on your device.</p>
+        <div class="chips">
+          <span class="chip">No accounts</span>
+          <span class="chip">No ads</span>
+          <span class="chip">No tracking</span>
+          <span class="chip">Free to use</span>
+        </div>
+        <div class="store-row">
+          <a class="store-btn" href="https://apps.apple.com/us/app/cat-companion-cat-records/id6820268247" target="_blank" rel="noopener">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            <span><small>Download on the</small><span class="lbl">App Store</span></span>
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.taurstudios.catcompanion" target="_blank" rel="noopener">
+            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg>
+            <span><small>Get it on</small><span class="lbl">Google Play</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="phone p1"><img src="screens/cat-urinary.webp" alt="Cat Companion urgent litter box card" loading="lazy" /></div>
+        <div class="phone p2"><img src="screens/cat-home.webp" alt="Cat Companion home screen" /></div>
+        <div class="phone p3"><img src="screens/cat-knowledge.webp" alt="Cat Companion knowledge base" loading="lazy" /></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- At a glance: plain facts, for people and for search/AI assistants -->
+  <section id="facts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Cat Companion at a glance</h2>
+        <p>The short version, in plain terms.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>What it is</dt><dd>A record-keeping app for cats: profiles, a daily litter box check, health, care, documents and reminders for every cat you own. Pro adds breeding, kittens, buyers and shows for breeders and exhibitors.</dd>
+          <dt>Who it's for</dt><dd>Any cat owner, from one rescue to a full house, plus small CFA and TICA catteries and exhibitors. Pedigreed or domestic, indoor or outdoor.</dd>
+          <dt>Platforms</dt><dd>iPhone and iPad (iOS 15.1 or later) and Android.</dd>
+          <dt>Price</dt><dd>Free to download and use. Optional Pro unlock: <strong>$14.99, one time</strong> (US price). <span>No subscription. Try Pro free for 14 days first.</span></dd>
+          <dt>Free includes</dt><dd>Unlimited cats, the daily litter box check with an urgent-care alert, vaccines, flea and worming treatments, medications with dose reminders, vet visits, weights, documents and contacts, feeding plans, grooming, tasks, journal and photos, expenses, a knowledge base, sitter sheet, lost-cat flyer and vet summary PDFs, voice input, App Lock, CSV export and backups.</dd>
+          <dt>Pro adds</dt><dd>Breedings and stud services with a blood type check, a pregnancy timeline and queening mode, litters and kittens with daily weights and alerts, a kitten care schedule, health clearances and pedigrees, buyers, waitlists and placements with a go-home packet, CFA and TICA ring results and title progress, income and litter profit and loss, and a cattery calendar.</dd>
+          <dt>Account</dt><dd>None. No sign-up, email or password.</dd>
+          <dt>Where your data lives</dt><dd>On your phone only. No cloud, no server, no sync.</dd>
+          <dt>Ads &amp; tracking</dt><dd>None. No ads, no analytics or tracking SDKs.</dd>
+          <dt>Location</dt><dd>Never asked for. Cat Companion has no weather or maps, so it doesn't need it.</dd>
+          <dt>Works offline</dt><dd>Yes.</dd>
+          <dt>Network use</dt><dd>Only optional, feature-tied things: checking a Pro purchase with the app store, and your phone's own speech recognition when you dictate a note.</dd>
+          <dt>Privacy extras</dt><dd>Health, contacts, money and buyer records are encrypted on your phone, and App Lock can put them behind Face ID or your fingerprint.</dd>
+          <dt>Backups</dt><dd>A backup of every cat, optionally password-protected, saved wherever you choose and restorable on a new phone.</dd>
+          <dt>Not included</dt><dd>Cloud sync or sharing records between people, veterinary advice, and official registry records. Title progress is a helper, not your CFA or TICA record.</dd>
+          <dt>Made by</dt><dd>Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit, Dog and Homestead Companion, and the Trivialium trivia trainer.</dd>
+          <dt>Page last updated</dt><dd>December 13, 2026</dd>
+        </dl>
+      </div>
+      <p class="updated">Prefer plain text? The same facts are at <a href="index.md">cat/index.md</a>.</p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Showcase -->
+  <section class="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Every cat, one tap away</h2>
+        <p>The history you need at the vet's, the sitter's, or the ring. Swipe through a few of the screens.</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><div class="frame"><img src="screens/cat-home.webp" alt="Home screen" loading="lazy" /></div><div class="cap">Today: what's due, overdue and coming up</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-urinary.webp" alt="Urgent litter box card" loading="lazy" /></div><div class="cap">Straining with little or no pee? Call your vet now</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-health.webp" alt="Health" loading="lazy" /></div><div class="cap">Vaccines, treatments, medications and vet visits</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-knowledge.webp" alt="Knowledge base" loading="lazy" /></div><div class="cap">Lilies, urinary blockage, vaccines and more</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-food.webp" alt="Food" loading="lazy" /></div><div class="cap">Feeding plans that tell you when the bag runs out</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-expenses.webp" alt="Expenses" loading="lazy" /></div><div class="cap">What each cat costs, by category</div></div>
+        <div class="shot"><div class="frame"><img src="screens/cat-breeding.webp" alt="Breeding (Pro)" loading="lazy" /></div><div class="cap">Breedings, due dates and queening</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Features -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Made for living with cats</h2>
+        <p>The things you actually need to remember, in one tidy place.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Health &amp; reminders</h3>
+          <p>Vaccines, flea and worming treatments, medications with dose reminders, vet visits and weights. Anything overdue lands in a catch-up list.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Everyday care</h3>
+          <p>A daily litter box check, feeding plans that tell you when the bag runs out, grooming, tasks, a journal and photos.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div>
+          <h3>Know the signs</h3>
+          <p>A red card when a litter box check points to a blockage, and a knowledge base on lilies, urinary problems, vaccines and more.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg></div>
+          <h3>Printables</h3>
+          <p>A pet sitter sheet, a lost-cat flyer and a vet summary as PDFs, made from records you already keep. Free.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+          <h3>Breeding &amp; queening (Pro)</h3>
+          <p>Breedings with a blood type check, the pregnancy timeline, queening mode, daily kitten weights with alerts, and a kitten care schedule.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M16 4h5v5"/></svg></div>
+          <h3>Buyers &amp; shows (Pro)</h3>
+          <p>Waitlists, deposits and placements with a go-home packet, plus CFA and TICA ring results, title progress and judge history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free for every cat. Pro for breeders and exhibitors.</h2>
+        <p>The free version isn't a trial. It's complete records for every cat you own, with no time limit and no account.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Free</h3>
+          <div class="tag">Free forever</div>
+          <ul>
+            <li>Unlimited cat profiles: breed or domestic, birthday (or a best guess), indoor or outdoor, coat, microchip, registration and photos</li>
+            <li>Blood type and FeLV/FIV status on the profile, and titles so the full name reads right</li>
+            <li>A daily litter box check, per cat or for a shared box: pee, poop, straining, going outside the box, vomit or hairballs, eating and drinking</li>
+            <li>A red &quot;call your vet now&quot; card when a check shows straining with little or no pee, with a button to call them</li>
+            <li>Vaccines (FVRCP, rabies, FeLV and others), flea and worming treatments, and medications with dose reminders</li>
+            <li>Vet visits, health events, and weight and body condition charts</li>
+            <li>Documents and contacts: your vet, emergency vet, groomer and sitter</li>
+            <li>Reminders for everything that&#x27;s due, scheduled on your phone</li>
+            <li>Food and feeding plans with a &quot;runs out on&quot; estimate</li>
+            <li>Grooming log, and tasks with catch-up when you fall behind</li>
+            <li>Journal (with a play and enrichment tag) and photo gallery</li>
+            <li>Expenses by cat and category, cat litter included</li>
+            <li>A knowledge base: urinary blockage, lilies and other toxins, vaccines, senior care, kitten weights, blood types, CFA and TICA titles and more</li>
+            <li>Pet sitter sheet, lost-cat flyer and vet summary PDFs</li>
+            <li>Voice input: dictate notes instead of typing</li>
+            <li>App Lock, CSV export, and backups (optionally password-protected)</li>
+          </ul>
+        </div>
+        <div class="tier pro">
+          <h3>Pro</h3>
+          <div class="tag">$14.99, one time (US)</div>
+          <ul>
+            <li>Breedings and stud services, with a blood type check on every pairing</li>
+            <li>A pregnancy timeline, queening prep and queening mode</li>
+            <li>Litters and kittens, with daily weights and weight alerts</li>
+            <li>A kitten care schedule that fills your task list</li>
+            <li>Health clearances and pedigrees (on screen and as a PDF)</li>
+            <li>Buyers, waitlists, deposits and placements, with a go-home packet PDF</li>
+            <li>CFA and TICA ring results, title progress and judge history</li>
+            <li>Income, litter profit and loss, and a yearly cattery summary</li>
+            <li>A cattery calendar you can export</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiers-note">The store shows your local price. Pro is a one-time purchase, not a subscription. Try it free for 14 days first.</p>
+    </div>
+  </section>
+
+  <!-- Privacy band -->
+  <section class="privacy">
+    <div class="wrap">
+      <div>
+        <h2>Your cats' records stay on your device. Full stop.</h2>
+        <p>Most apps in this space want an account first. Cat Companion doesn't. I build these apps on my own, and your cats' vet history, your buyers and your money are your business.</p>
+        <p>There's no sign-up and no server holding your information. The app works offline. It never asks for your location, and it only goes online to check a Pro purchase and for your phone's own speech recognition when you dictate.</p>
+      </div>
+      <ul class="promise-list">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No account required.</strong> Open the app and start. Nothing to sign up for.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No subscription.</strong> The app is free; Pro is a single one-time unlock.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>No ads, no analytics SDKs.</strong> The app doesn't phone home.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> <span><strong>Encrypted and lockable.</strong> Sensitive records are encrypted on your phone, and App Lock can put them behind Face ID.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions, answered</h2></div>
+      <div class="faq-list">
+        <details open>
+          <summary>What is Cat Companion? <span class="plus">+</span></summary>
+          <p>Cat Companion is a private record-keeping app for cats, on iPhone, iPad and Android. It keeps a daily litter box check, health, care, documents and reminders for every cat you own, and Pro adds breeding, kittens, buyers and show records for breeders and exhibitors. Everything is stored on your phone, and there's no account.</p>
+        </details>
+        <details>
+          <summary>Is there a cat app without a subscription? <span class="plus">+</span></summary>
+          <p>Yes, this is one. Cat Companion is free to download and use, with no time limit. The optional Pro unlock is a one-time purchase ($14.99 in the US). There are no monthly or yearly fees.</p>
+        </details>
+        <details>
+          <summary>What's free and what's in Pro? <span class="plus">+</span></summary>
+          <p>Free is complete records for every cat: the daily litter box check, vaccines, flea and worming treatments, medications, vet visits, weights, documents, contacts, reminders, feeding, grooming, tasks, journal, photos, expenses, the knowledge base, printable sitter sheets, lost-cat flyers and vet summaries, App Lock, CSV export and backups. Pro is for breeding and showing: breedings with a blood type check, queening, litters and kittens, clearances and pedigrees, buyers and placements, CFA and TICA ring results and title progress, and cattery finances.</p>
+        </details>
+        <details>
+          <summary>Can I try Pro before I buy it? <span class="plus">+</span></summary>
+          <p>Yes. You can try everything in Pro free for 14 days, once. Nothing is charged and nothing renews. When the 14 days are up, nothing you added is deleted: your Pro records turn read-only, and Pro tools like the pedigree PDF and the go-home packet lock until you buy Pro, which is $14.99 once in the US.</p>
+        </details>
+        <details>
+          <summary>I just have one cat. Do I need Pro? <span class="plus">+</span></summary>
+          <p>No. Pro is only for breeders and exhibitors. Everything a cat owner needs, from vaccine reminders and the daily litter box check to the lost-cat flyer, is in the free version.</p>
+        </details>
+        <details>
+          <summary>What is the daily litter box check? <span class="plus">+</span></summary>
+          <p>One quick screen, per cat or for a shared household box: pee, poop, straining, going outside the box, vomit or hairballs, eating and drinking. If a check shows straining with little or no pee, a red card tells you to call your vet now, with a button to call them. Gentler cards cover not eating, a few days of vomiting, or drinking more. It's a reminder to act, not a diagnosis. A daily reminder is there if you want it, and off unless you turn it on.</p>
+        </details>
+        <details>
+          <summary>Can it remind me about vaccines, flea and worming treatments? <span class="plus">+</span></summary>
+          <p>Yes, in the free version. Log a vaccine or treatment and the app works out when the next one is due and reminds you on your phone. Medications get dose reminders too, and anything overdue shows up in a catch-up list on the home screen.</p>
+        </details>
+        <details>
+          <summary>Does it make a lost-cat flyer or a sheet for my pet sitter? <span class="plus">+</span></summary>
+          <p>Yes, both free. Cat Companion makes a pet sitter sheet (including what a normal litter box looks like), a lost-cat flyer and a vet summary as PDFs from the records you already keep.</p>
+        </details>
+        <details>
+          <summary>Does it know which plants are toxic to cats, like lilies? <span class="plus">+</span></summary>
+          <p>Yes. A built-in knowledge base covers lilies and other toxins, urinary blockage, vaccines, senior care, kitten weights, blood types, CFA and TICA titles and more, and it works offline. It's a reference, not a diagnosis. If you're worried, call your vet or an emergency vet.</p>
+        </details>
+        <details>
+          <summary>Can I dictate notes instead of typing? <span class="plus">+</span></summary>
+          <p>Yes. Note fields have a microphone button. Your phone's own speech recognition turns what you say into text, on the device where the phone supports it, and Cat Companion never collects the audio.</p>
+        </details>
+        <details>
+          <summary>Is it good for cat breeders? <span class="plus">+</span></summary>
+          <p>Yes, that's what Pro is for. Record breedings and stud services with a blood type check on every pairing, follow the pregnancy timeline, run queening mode, keep daily kitten weights with alerts, generate a kitten care schedule, and manage buyers, waitlists, deposits and placements with a go-home packet PDF. Litter profit and loss and a yearly cattery summary are included.</p>
+        </details>
+        <details>
+          <summary>Does it track CFA and TICA show results? <span class="plus">+</span></summary>
+          <p>Yes, with Pro. Log ring results, follow title progress and keep your judge history. Progress is a helper, not your official record, so always check with the registry.</p>
+        </details>
+        <details>
+          <summary>Does Cat Companion need my location? <span class="plus">+</span></summary>
+          <p>No. It never asks for your location. There's no weather or map feature, so it has no use for it.</p>
+        </details>
+        <details>
+          <summary>Does it work on iPad? <span class="plus">+</span></summary>
+          <p>Yes. Cat Companion runs on iPhone and iPad (iOS 15.1 or later) and on Android phones.</p>
+        </details>
+        <details>
+          <summary>Do I need to create an account? <span class="plus">+</span></summary>
+          <p>No. There's no sign-up, no email, no password. You open the app and your records live on your phone from the first tap.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored, and what if I get a new phone? <span class="plus">+</span></summary>
+          <p>On your phone, and nowhere else. Health, contacts, money and buyer records are encrypted there, and App Lock can put them behind Face ID or your fingerprint. To move to a new phone, make a backup (password-protected if you like), save it wherever you choose, and restore it on the new device. If you delete the app without a backup, your records go with it.</p>
+        </details>
+        <details>
+          <summary>Does it work without internet? <span class="plus">+</span></summary>
+          <p>Yes. It only goes online to check a Pro purchase with the app store, and for your phone's own speech recognition when you dictate a note.</p>
+        </details>
+        <details>
+          <summary>I have a dog too. Is there an app for that? <span class="plus">+</span></summary>
+          <p>Yes. Dog Companion is the same idea for dogs, free for every dog you own, with Pro tools for dog breeders and exhibitors.</p>
+        </details>
+        <details>
+          <summary>Who makes Cat Companion? <span class="plus">+</span></summary>
+          <p>I do. I'm Taur, and Taur Studios is my one-person studio. I build private, no-account apps for people who keep animals, including Equine, Flock, Goat, Rabbit, Dog and Homestead Companion. Questions and ideas go to taurstudios@gmail.com.</p>
+        </details>
+      </div>
+      <p class="updated">Last updated December 13, 2026.</p>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" id="get">
+    <div class="wrap">
+      <h2>Get every cat's records in one place</h2>
+      <p>Free on iPhone and Android. No account, no ads, no tracking. Just your cats.</p>
+      <div class="store-row">
+        <a class="store-btn" href="https://apps.apple.com/us/app/cat-companion-cat-records/id6820268247" target="_blank" rel="noopener">
+          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span><small>Download on the</small><span class="lbl">App Store</span></span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.taurstudios.catcompanion" target="_blank" rel="noopener">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg>
+          <span><small>Get it on</small><span class="lbl">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <a href="../index.html">All Taur Studios apps</a>
+      <a href="../equine/index.html">Equine Companion</a>
+      <a href="../flock/index.html">Flock Companion</a>
+      <a href="../goat/index.html">Goat Companion</a>
+      <a href="../homestead/index.html">Homestead Companion</a>
+      <a href="../rabbit/index.html">Rabbit Companion</a>
+      <a href="https://taur-dev.github.io/legal/cat-privacy.html" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://taur-dev.github.io/legal/cat-support.html" target="_blank" rel="noopener">Support</a>
+      <a href="mailto:taurstudios@gmail.com">Contact</a>
+      <div class="copy">&copy; 2026 Taur Studios. Your data stays on your device.</div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter: privacy-friendly, cookieless view counter. -->
+  <script data-goatcounter="https://taur.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@
 - **Network use:** Only to check a Pro purchase with the app store, under an anonymous ID. The app never downloads questions.
 - **Age rating:** 13+ on the App Store.
 - **Not included:** Multiplayer, online leaderboards, or questions downloaded after install. New questions arrive with app updates.
-- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit, Dog and Homestead Companion.
+- **Made by:** Taur Studios, a one-person indie studio. Also makes Equine, Flock, Goat, Rabbit, Dog, Cat and Homestead Companion.
 
 ## Free version (no time limit)
 
