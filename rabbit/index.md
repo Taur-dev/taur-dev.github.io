@@ -27,7 +27,7 @@
 
 ## Free version (no time limit)
 
-- Unlimited rabbit profiles: name, sex, breed, birthdate, ear tattoo, purpose and photo
+- Unlimited rabbit profiles: name, sex, breed, birthdate, ear tattoo and purpose
 - Rabbitry list filtered by purpose: pet, meat, fiber, show, breeder or mixed
 - A home screen that fits how you keep rabbits, set during onboarding and changeable anytime
 - Daily care check-ins: eating, droppings, behavior and exercise time
