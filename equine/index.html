@@ -230,6 +230,10 @@
       .facts dl { grid-template-columns: 1fr; }
       .facts dd { border-top: none; padding-top: 0; }
     }
+    /* App preview video: self-hosted file, plain <video>, no third-party player */
+    .preview-video { max-width: 280px; margin: 0 auto; }
+    .preview-video video { display: block; width: 100%; height: auto; aspect-ratio: 886 / 1920; border-radius: 24px; border: 1px solid var(--border); background: var(--card); }
+    .preview-video figcaption { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 0.7rem; font-weight: 500; }
   </style>
   <script type="application/ld+json">
 {
@@ -506,6 +510,27 @@
         <div class="shot"><div class="frame"><img src="screens/equine-gallery.webp" alt="Photo gallery and documents" loading="lazy" /></div><div class="cap">Photos & documents</div></div>
         <div class="shot"><div class="frame"><img src="screens/equine-knowledge-base.webp" alt="Knowledge base" loading="lazy" /></div><div class="cap">A built-in care reference</div></div>
       </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Preview video (served from this site; no YouTube or other player) -->
+  <section class="preview" id="preview">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>See it in action</h2>
+        <p>A 22-second tour, the same preview as on the App Store. It has no sound.</p>
+      </div>
+      <figure class="preview-video">
+        <video controls playsinline preload="metadata" width="886" height="1920"
+               poster="video/equine-preview-poster.webp"
+               aria-label="Equine Companion app preview video">
+          <source src="video/equine-preview.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="video/equine-preview.mp4">Download the Equine Companion preview (MP4)</a>.
+        </video>
+        <figcaption>Reminders, a horse profile, the health log, a vet report PDF, a mapped ride and App Lock.</figcaption>
+      </figure>
     </div>
   </section>
 

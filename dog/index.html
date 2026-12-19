@@ -241,6 +241,10 @@
     }
 
     .updated { text-align: center; color: var(--dim); font-size: 0.82rem; margin-top: 1rem; }
+    /* App preview video: self-hosted file, plain <video>, no third-party player */
+    .preview-video { max-width: 280px; margin: 0 auto; }
+    .preview-video video { display: block; width: 100%; height: auto; aspect-ratio: 886 / 1920; border-radius: 24px; border: 1px solid var(--border); background: var(--card); }
+    .preview-video figcaption { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 0.7rem; font-weight: 500; }
   </style>
   <script type="application/ld+json">
 {
@@ -603,6 +607,27 @@
         <div class="shot"><div class="frame"><img src="screens/dog-expenses.webp" alt="Expenses" loading="lazy" /></div><div class="cap">What each dog costs, by category</div></div>
         <div class="shot"><div class="frame"><img src="screens/dog-breeding.webp" alt="Breeding (Pro)" loading="lazy" /></div><div class="cap">Due dates, milestones and a whelping checklist</div></div>
       </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Preview video (served from this site; no YouTube or other player) -->
+  <section class="preview" id="preview">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>See it in action</h2>
+        <p>A 24-second tour, the same preview as on the App Store. It has no sound.</p>
+      </div>
+      <figure class="preview-video">
+        <video controls playsinline preload="metadata" width="886" height="1920"
+               poster="video/dog-preview-poster.webp"
+               aria-label="Dog Companion app preview video">
+          <source src="video/dog-preview.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="video/dog-preview.mp4">Download the Dog Companion preview (MP4)</a>.
+        </video>
+        <figcaption>Today, vaccines and preventives, weight, progesterone, puppies and AKC points.</figcaption>
+      </figure>
     </div>
   </section>
 
