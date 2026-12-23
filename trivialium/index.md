@@ -1,18 +1,18 @@
 # Trivialium - Trivia Trainer
 
-> Trivialium is a trivia game that doubles as a trainer, for iPhone and iPad, with Android in testing. Play a free Daily quiz, Classic, Blitz and Survival games, and short drills for speed and recall, then watch your stats show you getting better. More than 8,700 questions across 14 categories, all inside the app. Works offline. No account, no ads, no tracking. Pro is a one-time $6.99, with a free 7-day trial.
+> Trivialium is a trivia game that doubles as a trainer, for iPhone, iPad and Android. Play a free Daily quiz, Classic, Blitz and Survival games, and short drills for speed and recall, then watch your stats show you getting better. More than 8,700 questions across 14 categories, all inside the app. Works offline. No account, no ads, no tracking. Pro is a one-time $6.99, with a free 7-day trial.
 
 - Web page: https://taur-dev.github.io/trivialium/
 - App Store (iPhone and iPad): https://apps.apple.com/us/app/trivialium-trivia-trainer/id6840798161
-- Android: in closed testing on Google Play; email taurstudios@gmail.com to join
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.taurstudios.trivialium
 - Developer: Taur Studios (https://taur-dev.github.io/), taurstudios@gmail.com
-- Last updated: 2026-12-08
+- Last updated: 2026-12-23
 
 ## At a glance
 
 - **What it is:** A trivia game that doubles as a trainer. You play, it measures you, and it gives you short drills for the skills behind good trivia: recall, speed and knowing when to cut your losses.
 - **Who it's for:** Pub-quiz regulars, quiz-show hopefuls, and anyone who likes a daily brain workout. Casual by default, with depth if you want it.
-- **Platforms:** iPhone and iPad (iOS 15.1 or later) on the App Store. Android: in closed testing on Google Play. Email me to join the test.
+- **Platforms:** iPhone and iPad (iOS 15.1 or later) on the App Store, and Android on Google Play.
 - **Price:** Free to download and play. Optional Pro unlock: $6.99, one time (US price), and you can try it free for 7 days first. No subscription.
 - **Questions:** More than 8,700 questions across 14 categories, from easy to champion level, plus timeline events and quotes for the drills. All of them ship inside the app.
 - **Free includes:** The Daily, Classic, Blitz, Survival and Competitor mode, the Speed Tap drill, today's workout, both coaches, your core stats, the Review Deck collecting your misses, backups and an optional Daily reminder.
@@ -102,7 +102,7 @@ No. Trivialium is you against last month's you. Your stats stay on your phone, a
 
 ### Is it on Android?
 
-It's in closed testing on Google Play right now. If you'd like to try it, email taurstudios@gmail.com with your Google account email and I'll add you to the test. It'll be on Google Play for everyone once testing wraps up.
+Yes. Trivialium is on Google Play for Android, and on the App Store for iPhone and iPad.
 
 ### Does it work on iPad?
 
